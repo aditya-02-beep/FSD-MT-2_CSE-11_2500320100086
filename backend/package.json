@@ -1,0 +1,26 @@
+{
+  "name": "hotel-room-booking-system-backend",
+  "version": "1.0.0",
+  "description": "Module 1: Room Management REST API for the Hotel Room Booking System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "hotel",
+    "rooms",
+    "express",
+    "mongoose"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
