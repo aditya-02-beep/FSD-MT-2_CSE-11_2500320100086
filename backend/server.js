@@ -4,6 +4,8 @@ const cors = require('cors');
 const express = require('express');
 const connectDB = require('./config/db');
 const roomRoutes = require('./routes/roomRoutes');
+const customerRoutes = require('./routes/customerRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -17,6 +19,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/rooms', roomRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

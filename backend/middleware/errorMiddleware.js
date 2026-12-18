@@ -2,6 +2,7 @@ function notFound(req, res) {
   res.status(404).json({
     success: false,
     message: `Route not found: ${req.method} ${req.originalUrl}`,
+    data: null,
   });
 }
 
@@ -14,7 +15,8 @@ function errorHandler(error, req, res, next) {
     const field = Object.keys(error.keyPattern || {})[0] || 'value';
     return res.status(409).json({
       success: false,
-      message: `${field} already exists. Room numbers must be unique.`,
+      message: `${field} already exists. Values must be unique.`,
+      data: null,
     });
   }
 
@@ -22,8 +24,9 @@ function errorHandler(error, req, res, next) {
     const errors = Object.values(error.errors).map((item) => item.message);
     return res.status(400).json({
       success: false,
-      message: 'Room validation failed.',
+      message: 'Validation failed.',
       errors,
+      data: null,
     });
   }
 
@@ -31,6 +34,7 @@ function errorHandler(error, req, res, next) {
     return res.status(400).json({
       success: false,
       message: `Invalid value for ${error.path}.`,
+      data: null,
     });
   }
 
@@ -43,6 +47,7 @@ function errorHandler(error, req, res, next) {
     return res.status(503).json({
       success: false,
       message: 'The database is currently unavailable. Please try again later.',
+      data: null,
     });
   }
 
@@ -50,6 +55,7 @@ function errorHandler(error, req, res, next) {
   return res.status(500).json({
     success: false,
     message: 'An unexpected server error occurred.',
+    data: null,
   });
 }
 

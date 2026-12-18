@@ -1,6 +1,6 @@
 # Hotel Room Booking System — Backend
 
-Module 1 (Room Management) for the FSD Mid-Term Assessment 2 project. This backend provides a REST API to create, read, update, and delete hotel rooms. Customer Management and Booking Management are intentionally not included.
+Modules 1 (Room Management), 2 (Customer Management), and 3 (Booking Management) for the FSD Mid-Term Assessment 2 project.
 
 ## Technology
 
@@ -19,7 +19,7 @@ Module 1 (Room Management) for the FSD Mid-Term Assessment 2 project. This backe
    npm install
    ```
 
-3. Open `.env` and set `MONGO_URI` to your MongoDB Atlas connection string. Replace the username, password, and cluster placeholders with your own values. Do not commit `.env` or share its credentials.
+3. Open `.env` and set `MONGO_URI` to your MongoDB Atlas connection string. Do not commit `.env` or share its credentials.
 4. Start the development server:
 
    ```sh
@@ -65,4 +65,44 @@ Send `Content-Type: application/json` with a body such as:
 
 ### Responses and errors
 
-Successful responses use JSON with `success: true` and a `data` value. Validation and invalid ID errors return `400`; missing rooms or routes return `404`; duplicate room numbers return `409`; database availability errors return `503`; unexpected server errors return `500`.
+Successful responses use JSON with `success: true` and a `data` value. Validation and invalid ID errors return `400`; missing records or routes return `404`; duplicate values return `409`; database availability errors return `503`; unexpected server errors return `500`.
+
+## Customer API
+
+Base URL: `http://localhost:5000/api/customers`
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/customers` | Register a customer |
+| GET | `/api/customers` | List customers |
+| GET | `/api/customers/:id` | Get a customer by MongoDB ID |
+| PUT | `/api/customers/:id` | Update a customer |
+| DELETE | `/api/customers/:id` | Delete a customer |
+
+Customer JSON fields are `customerName`, `email`, `phone`, `address`, and `idProofType`. Allowed proof types are `Aadhaar`, `Passport`, and `Driving Licence`. `createdAt` is set automatically.
+
+## Booking API
+
+Base URL: `http://localhost:5000/api/bookings`
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/bookings` | Create a room booking |
+| GET | `/api/bookings` | Retrieve all bookings |
+| GET | `/api/bookings/:id` | Retrieve one booking |
+| GET | `/api/bookings/customer/:customerId` | Retrieve bookings by customer |
+| PUT | `/api/bookings/:id/cancel` | Cancel a booking |
+
+POST JSON body example:
+
+```json
+{
+   "customerId": "CUSTOMER_MONGODB_ID",
+   "roomId": "ROOM_MONGODB_ID",
+   "checkInDate": "2027-01-20",
+   "checkOutDate": "2027-01-23",
+   "numberOfGuests": 2
+}
+```
+
+The backend calculates `totalAmount`; clients do not provide it. GET requests and cancellation need no body. Use the MongoDB IDs in the route paths where required.
